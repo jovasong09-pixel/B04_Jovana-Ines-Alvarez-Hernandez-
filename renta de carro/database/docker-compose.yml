@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  postgres-car-rental:
+    image: postgres:17
+    container_name: axity_car_rental_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: car_rental_db
+      POSTGRES_USER: admin_axity
+      POSTGRES_PASSWORD: Password123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./ddl.sql:/docker-entrypoint-initdb.d/01_ddl.sql
+      - ./dml.sql:/docker-entrypoint-initdb.d/02_dml.sql
+
+volumes:
+  postgres_data:
